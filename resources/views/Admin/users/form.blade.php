@@ -1,0 +1,97 @@
+@extends('Admin.base')
+@section('content')
+<div class="container">
+    <div class="card card-custom">
+        <div class="card-body">
+            <form class="form" id="kt_form" method="POST" action="{{ route('product.admin.save.new') }}"
+                enctype="multipart/form-data">
+                @csrf
+                <div class="tab-content">
+                    <div class="tab-pane show active px-7" id="kt_user_edit_tab_1" role="tabpanel">
+                        <div class="row">
+                            <div class="col-xl-2"></div>
+                            <div class="col-xl-7 my-2">
+                                <div class="row">
+                                    <label class="col-3"></label>
+                                    <div class="col-9">
+
+                                        @if (isset($Product->id))
+                                       
+                                        <h6 class="text-dark font-weight-bold mb-10">Edit a Product</h6>
+                                            
+                                        @else 
+                                        <h6 class="text-dark font-weight-bold mb-10">Add New Product</h6>
+
+                                        @endif
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label class="col-form-label col-3 text-lg-right text-left">Avatar</label>
+                                    <div class="col-9">
+                                        <div class="image-input image-input-empty image-input-outline"
+                                            id="kt_user_edit_avatar"
+                                            style="background-image: url({{ isset($Product->image) ? asset('images/' . $Product->image) : asset('Admin/assets/media/users/blank.png') }})">
+                                            <div class="image-input-wrapper"></div>                                               
+                                            <label
+                                                class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
+                                                data-action="change" data-toggle="tooltip" title=""
+                                                data-original-title="Change avatar">
+                                                <i class="fa fa-pen icon-sm text-muted"></i>
+                                                <input type="file" name="product_avatar" accept=".png, .jpg, .jpeg" />
+                                                <input type="hidden" name="product_avatar_remove" />
+                                            </label>
+                                            <span
+                                                class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
+                                                data-action="cancel" data-toggle="tooltip" title="Cancel avatar">
+                                                <i class="ki ki-bold-close icon-xs text-muted"></i>
+                                            </span>
+                                            <span
+                                                class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
+                                                data-action="remove" data-toggle="tooltip" title="Remove avatar">
+                                                <i class="ki ki-bold-close icon-xs text-muted"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label class="col-form-label col-3 text-lg-right text-left">Name</label>
+                                    <div class="col-9">
+                                        <input class="form-control form-control-lg form-control-solid" type="text"
+                                            name="title" placeholder="Product name" value="{{isset($Product->title) ?$Product->title :'' }}" />
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label class="col-form-label col-3 text-lg-right text-left">MRP</label>
+                                    <div class="col-9">
+                                        <input class="form-control form-control-lg form-control-solid" type="text"
+                                            name="mrp" placeholder="Enter MRP"  value="{{isset($Product->max_sale_price) ?$Product->max_sale_price :'' }}" />
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label class="col-form-label col-3 text-lg-right text-left">Ventore Price</label>
+                                    <div class="col-9">
+                                        <input class="form-control form-control-lg form-control-solid" type="text"
+                                            name="vendor_price" placeholder="Ventore Price"   />
+                                    </div>
+                                </div>
+
+
+                                <button type="submit" class="btn btn-success font-weight-bolder px-9 py-4">Submit</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            <a href="{{ route('product.admin.list.page') }}">
+                <button type="button" id="prev-step"
+                    class="btn btn-light-primary font-weight-bolder px-9 py-4" data-wizard-type="action-prev">Back</button>
+            </a>
+        </div>
+    </div>
+</div>
+@endsection
