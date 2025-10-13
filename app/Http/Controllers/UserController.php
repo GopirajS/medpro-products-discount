@@ -76,7 +76,6 @@ class UserController extends Controller
 
 
 
-        // dd($request);
         $request->validate([
             'sale_price' => 'required',
             'user_id' => 'required',
@@ -96,17 +95,6 @@ class UserController extends Controller
     public function viewFoodMenu(){
 
         $authId =Auth::user()->id;
-
-        $user = User::with('user_munu')->find($authId);
-
-        if(!$user){
-            return redirect()->route('users.admin.list.page');
-        }
-
-        // $products = Product::with(['userMenuForUser' => function ($query) use ($user) {
-
-        //     $query->where('user_id', $user->id);
-        // }])->get();
 
         $categories = Category::all();
 

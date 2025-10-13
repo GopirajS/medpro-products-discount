@@ -24,6 +24,7 @@ class ProductController extends Controller
     public function addProductformPage(){
 
         $categories = Category::all();
+
         return view('Admin.product.form',compact('categories'));
 
     }
@@ -32,57 +33,34 @@ class ProductController extends Controller
     public function saveNewProduct(Request $request){
 
     
-        // dd($request);
         $request->validate([
             // 'product_avatar' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
             'product_avatar' => 'required',
-            'vendor_price' => 'required',
             'title' => 'required',
             'category' => 'required',
             'mrp' => 'required|integer'
         ]);
-
 
        
         $product = new Product;    
         $product->title = $request->title;
         $product->category = $request->category;
         $product->max_sale_price = $request->mrp;
+
+        if(isset($request->discount_toggle) && $request->discount_toggle == 'on'){
+            $product->discount = 1; // discount enabled
+            $product->discount_type = $request->discount_type; // amount   // percentage
+            $product->discount_amount = ($request->discount_type == "amount") ? $request->discount_amount : $request->discount_percentage ;
+        }
      
         if ($request->file('product_avatar')) {
             $imageName = time().'.'.$request->product_avatar->extension();  
             $request->product_avatar->move(public_path('images'), $imageName);
             $product->image = $imageName;
         }
+
         $product->save();
 
-
-
-         $ventore_menu = new VendorMenu;
-         $ventore_menu->product_id  = $product->id;
-         $ventore_menu->vendor_price  = $request->vendor_price;
-        //  $ventore_menu->extra_params  = $request->extra_params;
-        //  $ventore_menu->status  = $request->status;
-         $ventore_menu->save();
-
-        //  Todo create all users usermenu
-
-        $Users =User::all();
-
-        if(isset($Users)){
-
-            foreach($Users as $User){
-
-                $userMenu = new UserMenu;
-                $userMenu->user_id = $User->id;
-                $userMenu->product_id = $product->id;
-                $userMenu->sale_price = $product->max_sale_price;
-                $userMenu->save();
-    
-            }
-        }
-       
-        
 
         return redirect()->route('product.admin.list.page');
 
@@ -91,9 +69,7 @@ class ProductController extends Controller
 
     public function editProductView($Product){
 
-
-        $Product = Product::with('vendor_menu')->find($Product);
-
+        $Product = Product::find($Product);
         $categories = Category::all();
         return view('Admin.product.edit',compact('Product','categories'));
 

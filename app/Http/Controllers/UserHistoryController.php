@@ -28,9 +28,7 @@ class UserHistoryController extends Controller
 
         $order = Order::with('getOrderItems')->where('user_id',$authUser)->where('id',$orderId)->first();
 
-
         if(!$order){
-
             return redirect()->back();
         }
 

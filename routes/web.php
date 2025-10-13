@@ -49,6 +49,7 @@ Route::middleware(['auth','user'])->group(function(){
   // Order Process
 
 
+Route::get('checkout/{order}',[OrderController::class,"checkout"])->name('order.checkout');
 Route::post('process/order',[OrderController::class,"proccessOrder"])->name('order.process');
 Route::post('conform/order',[OrderController::class,"orderConfrom"])->name('order.conform');
 

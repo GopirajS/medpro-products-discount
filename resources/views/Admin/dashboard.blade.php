@@ -36,7 +36,7 @@
                 </div>
                 <!--end::Callout-->
             </div>
-            {{-- <div class="col-lg-4">
+            <div class="col-lg-4">
                 <!--begin::Callout-->
                 <div class="card card-custom wave wave-animate-slow wave-danger mb-8 mb-lg-0">
                     <div class="card-body">
@@ -57,16 +57,16 @@
                             </div>
                             <!--end::Icon-->
                             <!--begin::Content-->
-                            <div class="d-flex flex-column">
-                                <a href="#" class="text-dark text-hover-primary font-weight-bold font-size-h4 mb-3"></a>
-                                <div class="text-dark-75">Books &amp; Articles</div>
+                              <div class="d-flex flex-column">
+                                <a href="#" class="text-dark text-hover-primary font-weight-bold font-size-h4 mb-3">Products Count</a>
+                                <div class="text-dark-75">{{$products}}</div>
                             </div>
                             <!--end::Content-->
                         </div>
                     </div>
                 </div>
                 <!--end::Callout-->
-            </div> --}}
+            </div>
             <div class="col-lg-4">
                 <!--begin::Callout-->
                 <div class="card card-custom wave wave-animate-slow wave-success mb-8 mb-lg-0">

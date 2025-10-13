@@ -126,10 +126,10 @@
                                                                                     <span
                                                                                         class="text-dark-75 font-weight-bolder d-block font-size-lg">{{ $product->userMenuForUser->sale_price }}</span>
                                                                                 </td>
-                                                                                <td>
+                                                                                {{-- <td>
                                                                                     <span
                                                                                         class="text-dark-75 font-weight-bolder d-block font-size-lg">{{ $product->vendor_menu->vendor_price }}</span>
-                                                                                </td>
+                                                                                </td> --}}
                                                                                 <td>
                                                                                     <span
                                                                                         class="label label-lg label-light-primary label-inline">Approved</span>

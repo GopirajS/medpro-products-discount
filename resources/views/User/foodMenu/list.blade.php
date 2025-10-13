@@ -1,11 +1,11 @@
 @extends('User.base')
 @section('content')
-   
-<style>
-    .center-text {
-        text-align: center;
-    }
-</style>
+
+    <style>
+        .center-text {
+            text-align: center;
+        }
+    </style>
 
 
     <div class="container">
@@ -14,7 +14,7 @@
             <!--begin::Layout-->
             <div class="flex-row-fluid">
 
-                <form action="{{ route('order.process') }}" method="post" id="orderForm">
+                <form id="orderForm">
 
                     <!--begin::Advance Table Widget 10-->
                     <div class="card card-custom">
@@ -40,79 +40,77 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                          @if (isset($categories))
-                                          @foreach ($categories as $category)
+                                        @if (isset($categories))
+                                            @foreach ($categories as $category)
+                                                @if (!$category->getAllProducts->isEmpty())
+                                                    <tr style="border: none;">
+                                                        <th colspan="5"
+                                                            style="text-align: center; font-family: 'Arial', sans-serif; font-size: 16px; ">
+                                                            {{ $category->title }}</th>
+                                                    </tr>
+                                                    @foreach ($category->getAllProducts as $product)
+                                                        @php
 
-                                          @if (!$category->getAllProducts->isEmpty())
-                                          <tr style="border: none;">
-                                              <th colspan="5" style="text-align: center; font-family: 'Arial', sans-serif; font-size: 16px; ">{{$category->title}}</th>
-                                          </tr>
-                                              @foreach ($category->getAllProducts as $product)
-                                                  @php
-                                                      
-                                                      $user_menu = $product
-                                                          ->userMenuForUser()
-                                                          ->where('user_id', Auth::user()->id)
-                                                          ->first();
-                                                  @endphp
-
-
-                                                  @csrf
-                                                  <tbody>
-
-                                                      <tr style="border: none">
-                                                          <td class="">
-                                                              <span class="symbol symbol-75 mr-3 mt-1">
-                                                                  <span class="symbol-label"
-                                                                      style="background-image: url('{{ asset('images/' . $product->image) }}')"></span>
-                                                              </span>
-                                                          </td>
-                                                          <td>
-                                                              <span
-                                                                  class="text-dark-75 font-weight-bolder d-block font-size-lg">{{ $product->title }}</span>
-                                                          </td>
-                                                          <td>
-                                                              <span id="sale_price_{{ $product->id }}"
-                                                                  class="text-dark-75 font-weight-bolder d-block font-size-lg">$
-                                                                  {{ $user_menu->sale_price }}</span>
-                                                          </td>
-
-                                                          <td class="pr-0 text-right">
-                                                              <div class="d-flex flex-column mr-2">
-                                                                  <div class="d-flex align-items-center mt-2">
-                                                                      <a href="javascript:void(0);"
-                                                                          class="btn btn-xs btn-light-success btn-icon mr-2"
-                                                                          onclick="updateValue('minus', {{ $product->id }})">
-                                                                          <i class="ki ki-minus icon-xs"></i>
-                                                                      </a>
-                                                                      <span id="valueSpan_{{ $product->id }}"
-                                                                          class="font-weight-bold mr-2 text-dark-75 font-size-lg"
-                                                                          data-min="0" data-max="100">0</span>
-                                                                      <a href="javascript:void(0);"
-                                                                          class="btn btn-xs btn-light-success btn-icon"
-                                                                          onclick="updateValue('plus', {{ $product->id }})">
-                                                                          <i class="ki ki-plus icon-xs"></i>
-                                                                      </a>
-                                                                  </div>
-                                                              </div>
-                                                          </td>
-                                                          <!-- Add hidden input for product ID -->
-                                                          <input type="hidden" name="product_ids[]" value="{{ $product->id }}">
-                                                          <!-- Add hidden input for product quantity -->
-                                                          <input type="hidden" name="product_quantities[]"
-                                                              id="product_quantity_{{ $product->id }}" value="0">
-                                                          <td>
-                                                              <span id="sub_total_{{ $product->id }}">$0.00</span>
-                                                          </td>
-                                                      </tr>
+                                                            $user_menu = $product
+                                                                ->userMenuForUser()
+                                                                ->where('user_id', Auth::user()->id)
+                                                                ->first();
+                                                        @endphp
 
 
-                                              @endforeach
-                                          @endif
+                                                        @csrf
+                                    <tbody>
 
-                                          @endforeach
-                                          @endif
-                                          <tr class="text-left">
+                                        <tr style="border: none">
+                                            <td class="">
+                                                <span class="symbol symbol-75 mr-3 mt-1">
+                                                    <span class="symbol-label"
+                                                        style="background-image: url('{{ asset('images/' . $product->image) }}')"></span>
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="text-dark-75 font-weight-bolder d-block font-size-lg">{{ $product->title }}</span>
+                                            </td>
+                                            <td>
+                                                <span id="sale_price_{{ $product->id }}"
+                                                    class="text-dark-75 font-weight-bolder d-block font-size-lg">$
+                                                    {{ $product->max_sale_price }}</span>
+                                            </td>
+
+                                            <td class="pr-0 text-right">
+                                                <div class="d-flex flex-column mr-2">
+                                                    <div class="d-flex align-items-center mt-2">
+                                                        <a href="javascript:void(0);"
+                                                            class="btn btn-xs btn-light-success btn-icon mr-2"
+                                                            onclick="updateValue('minus', {{ $product->id }})">
+                                                            <i class="ki ki-minus icon-xs"></i>
+                                                        </a>
+                                                        <span id="valueSpan_{{ $product->id }}"
+                                                            class="font-weight-bold mr-2 text-dark-75 font-size-lg"
+                                                            data-min="0" data-max="100">0</span>
+                                                        <a href="javascript:void(0);"
+                                                            class="btn btn-xs btn-light-success btn-icon"
+                                                            onclick="updateValue('plus', {{ $product->id }})">
+                                                            <i class="ki ki-plus icon-xs"></i>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <!-- Add hidden input for product ID -->
+                                            <input type="hidden" name="product_ids[]" value="{{ $product->id }}">
+                                            <!-- Add hidden input for product quantity -->
+                                            <input type="hidden" name="product_quantities[]"
+                                                id="product_quantity_{{ $product->id }}" value="0">
+                                            <td>
+                                                <span id="sub_total_{{ $product->id }}">$0.00</span>
+                                            </td>
+                                        </tr>
+                                        @endforeach
+                                        @endif
+                                        @endforeach
+                                        @endif
+                                        <tr class="text-left">
                                             <th class="pl-0" style="min-width: 120px"></th>
                                             <th style="min-width: 110px"></th>
                                             <th style="min-width: 120px"> </th>
@@ -121,12 +119,12 @@
                                         </tr>
                                     </tbody>
                                 </table>
-                               
+
                             </div>
-                          
+
                             <div class="m-3" style="float: right;">
                                 <button type="button" class="btn btn-primary" id="placeOrderButton"
-                                    style="display: none" onclick="submitForm()">Place Order</button>
+                                    style="display: none">Place Order</button>
                             </div>
                             <!--end::Table-->
                         </div>
@@ -218,9 +216,36 @@
             quantitiesInput.value = JSON.stringify(productQuantities);
 
             form.appendChild(quantitiesInput);
-
             // Submit the form
-            form.submit();
+            // form.submit();
+
         }
     </script>
+
+    <script>
+        $('#placeOrderButton').click(function() {
+           
+            $.ajax({
+                url: '{{ route('order.process') }}',
+                type: 'POST',
+                data: {
+                    product_quantities: JSON.stringify(productQuantities) 
+                },
+
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') 
+                },
+                success: function(response) {
+                    // Redirect to the returned URL
+                    if(response.url) {
+                        window.location.href = response.url;
+                    }
+                },
+                error: function() {
+                    $('#response').text('An error occurred').css('color', 'red');
+                }
+            });
+        });
+    </script>
+
 @endsection('content')

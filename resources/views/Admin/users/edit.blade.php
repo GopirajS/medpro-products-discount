@@ -74,14 +74,14 @@
                                             name="sale_price" placeholder="Ventore Price"  value="{{isset($Product->userMenuForUser->sale_price) ?$Product->userMenuForUser->sale_price :'' }}" />
                                     </div>
                                 </div>
-
+{{-- 
                                 <div class="form-group row">
                                     <label class="col-form-label col-3 text-lg-right text-left">Ventore Price</label>
                                     <div class="col-9">
                                         <input readonly class="form-control form-control-lg form-control-solid" type="text"
                                             name="vendor_price" placeholder="Ventore Price"  value="{{isset($Product->vendor_menu->vendor_price) ?$Product->vendor_menu->vendor_price :'' }}" />
                                     </div>
-                                </div>
+                                </div> --}}
 
 
 

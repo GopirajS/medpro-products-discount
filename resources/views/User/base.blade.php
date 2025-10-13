@@ -20,6 +20,11 @@
     <link href={{ asset('Admin/assets/css/themes/layout/brand/light.css') }} rel="stylesheet" type="text/css" />
     <link href={{ asset('Admin/assets/css/themes/layout/aside/light.css') }} rel="stylesheet" type="text/css" />
     <link rel="shortcut icon" href={{ asset('assets/media/logos/favicon.ico') }} />
+
+     <meta name="csrf-token" content="{{ csrf_token() }}">
+
+      <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+
 </head>
 
 <body id="kt_body"
@@ -32,7 +37,6 @@
     @endphp
     <div id="kt_header_mobile" class="header-mobile align-items-center header-mobile-fixed">
         <a href="index.html">
-            <img alt="Logo" src="assets/media/logos/logo-dark.png" />
         </a>
         <div class="d-flex align-items-center">
             <button class="btn p-0 burger-icon burger-icon-left" id="kt_aside_mobile_toggle">
@@ -287,9 +291,10 @@
                                     <span
                                         class="text-muted font-weight-bold font-size-base d-none d-md-inline mr-1">Hi,</span>
                                     <span
-                                        class="text-dark-50 font-weight-bolder font-size-base d-none d-md-inline mr-3">Sean</span>
+                                        class="text-dark-50 font-weight-bolder font-size-base d-none d-md-inline mr-3">{{Auth::user()->name}}</span>
                                     <span class="symbol symbol-lg-35 symbol-25 symbol-light-success">
-                                        <span class="symbol-label font-size-h5 font-weight-bold">S</span>
+                                        <span class="symbol-label font-size-h5 font-weight-bold">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+</span>
                                     </span>
                                 </div>
                             </div>
@@ -528,6 +533,8 @@
     <script src={{ asset('Admin/assets/plugins/custom/gmaps/gmaps.js') }}></script>
     <script src={{ asset('Admin/assets/js/pages/widgets.js') }}></script>
 
+
+    
 
     {{-- <script src={{asset("Admin/assets/plugins/global/plugins.bundle.js")}}></script>
 		<script src={{asset("Admin/assets/plugins/custom/prismjs/prismjs.bundle.js")}}></script>

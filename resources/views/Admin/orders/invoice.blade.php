@@ -17,7 +17,6 @@
                                     <div class="d-flex flex-column align-items-md-end px-0">
                                         <!--begin::Logo-->
                                         <a href="#" class="mb-5">
-                                            <img src="assets/media/logos/logo-dark.png" alt="" />
                                         </a>
                                         <!--end::Logo-->
                                         <span class="d-flex flex-column align-items-md-end opacity-70">

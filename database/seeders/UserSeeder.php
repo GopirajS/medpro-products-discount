@@ -28,7 +28,7 @@ class UserSeeder extends Seeder
         $user =new User();
         $user->name ='Client ';
         $user->email ='client@gmail.com';
-        $user->role = 0;
+        $user->role = 1;
         $user->phone = '1212121212';
         $user->password =Hash::make('demo');
         $user->save();
