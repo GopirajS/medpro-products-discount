@@ -32,11 +32,11 @@ class OrderController extends Controller
             'product_quantities' => 'required',
         ]);
 
-        $userAddress = UserAddress::where('user_id', Auth::user()->id)->first();
+        // $userAddress = UserAddress::where('user_id', Auth::user()->id)->first();
 
-        if (!$userAddress) {
-            return redirect()->route('address.user.form.page');
-        }
+        // if (!$userAddress) {
+        //     return redirect()->route('address.user.form.page');
+        // }
 
         $AuthUserId = Auth::user()->id;
 

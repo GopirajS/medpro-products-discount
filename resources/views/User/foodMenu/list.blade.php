@@ -224,19 +224,20 @@
 
     <script>
         $('#placeOrderButton').click(function() {
+
+            console.log('hi');
+            
            
             $.ajax({
-                url: '{{ route('order.process') }}',
+                url: '{{ route('order.procedd') }}',
                 type: 'POST',
                 data: {
                     product_quantities: JSON.stringify(productQuantities) 
                 },
-
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') 
                 },
                 success: function(response) {
-                    // Redirect to the returned URL
                     if(response.url) {
                         window.location.href = response.url;
                     }

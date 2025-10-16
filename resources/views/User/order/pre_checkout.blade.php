@@ -3,49 +3,9 @@
     <div class="container">
         <form action="{{ route('order.conform') }}" method="post">
             @csrf
-            <input type="hidden" value="{{$order->id}}" name="order_number">
+            <input type="hidden" value="{{ $order->id }}" name="order_number">
             <div class="d-flex flex-row">
-                <div class="flex-column offcanvas-mobile w-300px w-xl-325px" id="kt_profile_aside">
-                <div class="card card-custom ">
-                    <div class="card-header border-0 pt-5">
-                        <h3 class="card-title align-items-start flex-column">
-                            <span class="card-label font-weight-bolder text-dark">Select you Address</span>
-                        </h3>
-                        <div class="card-toolbar">
-                            <div class="dropdown dropdown-inline" data-toggle="tooltip" title="Quick actions"
-                                data-placement="left">
-
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-body pt-4">
-                        <div>
-                            @foreach ($userAddresses as $key => $address)
-                                <div class="d-flex align-items-center mb-8">
-
-                                    <div style="align-items: center; margin:10px">
-                                        <input class="form-check-input" type="radio" name="address_id"
-                                            value="{{ $address->id }}" id="flexRadioDefault{{ $key }}"
-                                            {{ $key === 0 ? 'checked' : '' }}>
-                                    </div>
-                                    <div class="d-flex flex-column">
-                                        <span
-                                            class="text-muted font-weight-bold font-size-sm pb-4">{{ $address->address1 }}</span>
-                                        <span
-                                            class="text-muted font-weight-bold font-size-sm pb-4">{{ $address->postcode }}</span>
-                                        <span
-                                            class="text-muted font-weight-bold font-size-sm pb-4">{{ $address->city }}</span>
-                                        <span
-                                            class="text-muted font-weight-bold font-size-sm pb-4">{{ $address->state }}</span>
-                                    </div>
-                                </div>
-                            @endforeach
-
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+               
 
                 <div class="flex-row-fluid ml-lg-8">
                     <div class="card card-custom gutter-b">
@@ -77,7 +37,6 @@
                                                 $product = App\Models\Product::find($item->product_id);
                                                 $imageUrl = $product ? asset('images/' . $product->image) : '';
 
-                                             
                                                 $subTotal = $item->sub_total;
                                                 $grandTotal += $subTotal;
                                             @endphp
@@ -114,7 +73,7 @@
 
                                                 <!-- Sub Total -->
                                                 <td class="text-right align-middle font-weight-bolder">
-                                                    {{$item->sub_total}}
+                                                    {{ $item->sub_total }}
                                                 </td>
                                             </tr>
                                         @endforeach
@@ -124,16 +83,16 @@
                                             <td colspan="4">Total</td>
                                             <td>${{ number_format($grandTotal, 2) }}</td>
                                         </tr>
-                                         
 
-                                        
+
+
                                     </tbody>
-                                   
+
                                 </table>
-                                 <tr class="font-weight-bolder font-size-h4 text-right" style="color: green;">
-                                          <input type="submit" class="btn btn-success font-weight-bolder px-8"
-                                                    value="Proceed to Checkout">
-                                        </tr>
+                                <tr class="font-weight-bolder font-size-h4 text-right" style="color: green;">
+                                    <input type="submit" class="btn btn-success font-weight-bolder px-8"
+                                        value="Proceed to Checkout">
+                                </tr>
 
                             </div>
                         </div>
@@ -142,7 +101,7 @@
                 </div>
             </div>
 
-            
+
         </form>
     </div>
 @endsection
